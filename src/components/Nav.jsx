@@ -47,7 +47,7 @@ const Nav = () => {
             >
               Prodotti
             </Button>
-            <Button sx={{ m: 5 }} color="secondary" LinkComponent={Link} to="#">
+            <Button sx={{ m: 5 }} color="secondary" LinkComponent={Link} to="/contacts">
               Contatti
             </Button>
           </Toolbar>

@@ -1,5 +1,33 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 #root {
-  height: 97.5vh;
+  min-height: 100vh;
+  position: relative;
+}
+
+#vanta-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.app-content {
+  position: relative;
+  min-height: 100vh;
 }
 
 .logoImgDiv {
@@ -503,7 +531,7 @@
   }
 }
 
-@media screen and (min-width: 1440px) and (max-width: 1442px) {900
+@media screen and (min-width: 1440px) and (max-width: 1442px) {
   .middlePageDiv {
     margin-top: 2vh;
   }

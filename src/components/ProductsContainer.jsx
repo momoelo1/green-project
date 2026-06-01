@@ -1,5 +1,3 @@
-import { Button, Container } from "@mui/material";
-
 const ProductsContainer = () => {
   return (
     <div className="productsContainer">
@@ -24,7 +22,7 @@ const ProductsContainer = () => {
           <p className="macchinaPara">
             Additivi di Bagnatura,
             <br /> Ausiliari di Stampa,
-            <br /> Ausuliari di Lavaggio,
+            <br /> Ausiliari di Lavaggio,
             <br /> Ausiliari degli Additivi,
             <br /> Solventi di Lavaggio,
             <br /> Ausiliari per Lastre,

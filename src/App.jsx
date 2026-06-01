@@ -1,12 +1,13 @@
 import MiddlePageInfo from "./components/MiddlePageInfo";
 import ProductsContainer from "./components/ProductsContainer";
+import Contacts from "./components/Contacts";
 import greenLogo from "./images/greenLogoModified.png";
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { teal, blue } from "@mui/material/colors";
 import { Container } from "@mui/material";
 import NET from "vanta/src/vanta.net";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import Nav from "./components/Nav";
 
 const theme = createTheme({
@@ -28,9 +29,11 @@ const theme = createTheme({
 });
 
 const App = () => {
+  const vantaRef = useRef(null);
+
   useEffect(() => {
-    NET({
-      el: "#root",
+    const vantaEffect = NET({
+      el: vantaRef.current,
       mouseControls: false,
       touchControls: true,
       gyroControls: false,
@@ -44,21 +47,28 @@ const App = () => {
       color: 0xacefaa,
       backgroundColor: 0x70f54,
     });
+    return () => {
+      if (vantaEffect) vantaEffect.destroy();
+    };
   }, []);
 
   return (
-    <div className="container">
-      <Container>
-        <div className="logoImgDiv">
-          <img className="logoImg" src={greenLogo} alt="logo" />
-        </div>
-        <Nav />
-      </Container>
-      <Routes>
-        <Route exact path="/" element={<MiddlePageInfo />} />
-        <Route exact path="/products" element={<ProductsContainer />} />
-      </Routes>
-    </div>
+    <>
+      <div id="vanta-bg" ref={vantaRef} />
+      <div className="app-content">
+        <Container>
+          <div className="logoImgDiv">
+            <img className="logoImg" src={greenLogo} alt="logo" />
+          </div>
+          <Nav />
+        </Container>
+        <Routes>
+          <Route exact path="/" element={<MiddlePageInfo />} />
+          <Route exact path="/products" element={<ProductsContainer />} />
+          <Route exact path="/contacts" element={<Contacts />} />
+        </Routes>
+      </div>
+    </>
   );
 };
 
